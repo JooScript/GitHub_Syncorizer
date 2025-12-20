@@ -15,8 +15,15 @@ class Program
 
         GitHub Syncorizer = new GitHub(github.Token, github.Owner, github.Email);
 
-        await Syncorizer.SyncAsync(github.Repository, github.LocalPath, $"Update for {DateTime.Now}");
+        foreach (var repo in github.Repos)
+        {
+            await Syncorizer.SyncAsync(
+                repo.RepoUrl,
+                repo.LocalPath,
+                $"Update for {DateTime.Now}");
 
+            Console.WriteLine($"Synchronized repository at {repo.LocalPath} to {repo.RepoUrl}");
+        }
     }
 }
 
